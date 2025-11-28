@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>四則演算</title>
+
+    <script>
+        function calc(op) {
+            const v1 = document.getElementById("a").value;
+            const v2 = document.getElementById("b").value;
+
+            const n1 = Number(v1);
+            const n2 = Number(v2);
+
+            if (isNaN(n1) || isNaN(n2)) {
+                document.getElementById("result").textContent = "数値を入力してください。";
+                return;
+            }
+
+            let ans;
+
+            switch (op) {
+                case "+":
+                    ans = n1 + n2;
+                    break;
+                case "-":
+                    ans = n1 - n2;
+                    break;
+                case "*":
+                    ans = n1 * n2;
+                    break;
+                case "/":
+                    if (n2 === 0) {
+                        document.getElementById("result").textContent = "0 で割ることはできません。";
+                        return;
+                    }
+                    ans = n1 / n2;
+                    break;
+            }
+
+            document.getElementById("result").textContent = "答え = " + ans;
+        }
+    </script>
+</head>
+
+<body>
+<h1>四則演算（＋−×÷）</h1>
+
+A = <input type="text" id="a"> <br>
+B = <input type="text" id="b"> <br><br>
+
+<!-- 四則演算ボタン -->
+<input type="button" value="足し算 (+)" onclick="calc('+')">
+<input type="button" value="引き算 (-)" onclick="calc('-')">
+<input type="button" value="掛け算 (×)" onclick="calc('*')">
+<input type="button" value="割り算 (÷)" onclick="calc('/')">
+
+<p id="result"></p>
+
+</body>
+</html>
